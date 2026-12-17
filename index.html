@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دفتر برنامه‌ریزی من</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,sans-serif;background:linear-gradient(135deg,#fdf0f5,#eef8f3,#f4effb);color:#4a4453;min-height:100vh}
+#landing{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.hero{background:#fff;border-radius:28px;padding:40px 28px;max-width:500px;text-align:center;box-shadow:0 10px 30px rgba(170,150,190,.2)}
+.hero h1{font-size:1.6rem;color:#6a5a8c;margin:10px 0}
+.hero p{font-size:.95rem;line-height:1.9;color:#8f88a0;margin-bottom:22px}
+.btn{background:linear-gradient(135deg,#b9e6d5,#d9c8f4);border:none;padding:13px 36px;border-radius:40px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;color:#4b4458}
+#app{display:none;padding:16px;max-width:1200px;margin:0 auto}
+.top{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-bottom:16px}
+.welcome{background:linear-gradient(135deg,#fde6ef,#e8ddfa,#d9f2e8);border-radius:20px;padding:20px;box-shadow:0 6px 18px rgba(170,150,190,.15)}
+.welcome h2{font-size:1.2rem;color:#5f4d84}
+.welcome .sub{font-size:.8rem;color:#7e7396;margin-top:4px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;border-radius:16px;padding:12px;text-align:center;box-shadow:0 4px 12px rgba(170,150,190,.1)}
+.ring{width:54px;height:54px;margin:0 auto 6px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f3f0f8}
+.ring-in{width:40px;height:40px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#5f4d84}
+.stat small{font-size:.7rem;color:#8f88a0}
+.grid{display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:start}
+.day{background:#fff;border-radius:18px;margin-bottom:12px;overflow:hidden;box-shadow:0 4px 14px rgba(170,150,190,.1)}
+.day-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;cursor:pointer}
+.day-title{font-weight:700;font-size:.9rem;color:#55496e}
+.day-week{font-size:.72rem;color:#8f88a0}
+.badge{background:#d4f0e4;color:#3f7d68;font-size:.7rem;font-weight:600;padding:3px 10px;border-radius:15px}
+.arrow{color:#8f88a0}
+.day.open .arrow{transform:rotate(180deg);display:inline-block}
+.day-body{display:none;padding:0 16px 16px}
+.day.open .day-body{display:block}
+.subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:10px}
+.sub{border-radius:12px;padding:9px 11px;display:flex;gap:8px;align-items:flex-start;border:1px solid #fff}
+.sub.done{opacity:.55}
+.sub input{margin-top:2px;width:16px;height:16px;accent-color:#9b86c9}
+.sub .name{font-weight:700;font-size:.8rem}
+.sub .detail{font-size:.68rem;color:#7e7592;margin-top:2px}
+.bg1{background:#e3effd}.bg2{background:#dcf4ea}.bg3{background:#fde3ec}.bg4{background:#ece4fb}.bg5{background:#fff5e2}
+.school{background:#f7f2fd;border:2px dashed #b49be0;border-radius:14px;padding:10px;margin:10px 0}
+.school h4{font-size:.78rem;color:#6f5f99;margin-bottom:6px}
+.school-row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:7px 10px;font-size:.78rem}
+.school-row input[type=number]{width:50px;border:1px solid #e4dcf2;border-radius:8px;padding:3px 5px;text-align:center;font-family:inherit}
+.edit{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.edit input{padding:7px 10px;border-radius:10px;border:1px solid #e6def0;font-family:inherit;font-size:.76rem;flex:1;min-width:90px}
+.edit button{padding:7px 12px;border-radius:10px;border:none;background:#f9d7e3;font-family:inherit;font-weight:600;font-size:.74rem;cursor:pointer;color:#7a4f5f}
+.habit{margin-top:10px;background:#e2f5ec;border-radius:14px;padding:12px}
+.habit h4{font-size:.78rem;color:#3d7a66;margin-bottom:8px}
+.habit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
+.habit-grid label{font-size:.68rem;color:#4f7a6b;display:block;margin-bottom:3px}
+.habit-grid input,.habit-grid select{width:100%;padding:6px;border-radius:10px;border:1px solid #c8e8dc;font-family:inherit;font-size:.76rem;background:#fff}
+.side{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(170,150,190,.1)}
+.side h3{font-size:.86rem;color:#6a5a8c;margin-bottom:10px}
+.exam{background:#f3edfb;border-radius:12px;padding:8px 10px;margin-bottom:6px;font-size:.74rem}
+.exam-top{display:flex;justify-content:space-between;font-weight:600;color:#5f527c;margin-bottom:4px}
+.exam-bar{height:7px;background:#fff;border-radius:8px;overflow:hidden}
+.exam-fill{height:100%;background:linear-gradient(90deg,#7fc9ae,#b49be0);border-radius:8px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:170px;overflow-x:auto;padding:8px 4px;border-bottom:1px solid #eee}
+.bar-wrap{flex:0 0 22px;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.bar-val{font-size:.52rem;color:#8f88a0;margin-bottom:2px}
+.bar{width:100%;background:linear-gradient(180deg,#cbb8e8,#a8e0cc);border-radius:6px 6px 0 0;min-height:2px}
+.bar-lbl{font-size:.52rem;color:#8f88a0;margin-top:4px;white-space:nowrap;transform:rotate(-35deg);transform-origin:right}
+@media(max-width:900px){.top,.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="landing">
+  <div class="hero">
+    <div style="font-size:2rem">🌸</div>
+    <h1>دفتر برنامه‌ریزی من</h1>
+    <p id="quote">در حال بارگذاری...</p>
+    <button class="btn" onclick="enter()">ورود به داشبورد 📚</button>
+  </div>
+</div>
+<div id="app">
+  <div class="top">
+    <div class="welcome">
+      <h2>سلام! 👋</h2>
+      <div class="sub">برنامه‌ریزی برای امتحان | ۲۶ آذر تا ۳۱ دی</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="ring" id="r1"><div class="ring-in" id="r1t">0%</div></div><small>آمادگی دینی</small></div>
+      <div class="stat"><div class="ring" id="r2"><div class="ring-in" id="r2t">0%</div></div><small>آمادگی شیمی</small></div>
+      <div class="stat"><div class="ring" id="r3"><div class="ring-in" id="r3t">0%</div></div><small>پیشرفت امروز</small></div>
+      <div class="stat"><div class="ring" id="r4"><div class="ring-in" id="r4t">0%</div></div><small>کل برنامه</small></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div id="days"></div>
+    <div>
+      <div class="side"><h3>🎯 درصد آمادگی امتحانات</h3><div id="exams"></div></div>
+      <div class="side"><h3>📊 نمودار پیشرفت روزانه</h3><div class="bars" id="bars"></div></div>
+    </div>
+  </div>
+</div>
+<script>
+var quotes=["هر روز یک قدم کوچک تو رو به هدفت نزدیک‌تر می‌کنه 🌱","موفقیت یعنی ادامه دادن حتی وقتی خسته‌ای 💪","برنامه‌ریزی درست نصف راه موفقیت‌ه 🌟","امروز بهترین روز برای شروع دوباره‌ست 🚀","آرامش ذهن کلید یادگیری بهتره 🧘‍♀️"];
+document.getElementById('quote').textContent=quotes[new Date().getDate()%quotes.length];
+function enter(){document.getElementById('landing').style.display='none';document.getElementById('app').style.display='block';init();}
+var week=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
+var examsMap={"7 دی":"دینی","9 دی":"شیمی","12 دی":"حسابان","14 دی":"زبان","17 دی":"زمین","19 دی":"فیزیک","21 دی":"عربی","23 دی":"آمار","24 دی":"محیط زیست","26 دی":"هندسه","28 دی":"فارسی","31 دی":"تاریخ"};
+var base=["دینی","شیمی","حسابان","عربی","زمین","هندسه","آمار","زبان","فیزیک","فارسی","تاریخ"];
+var icons={"دینی":"📖","شیمی":"🧪","حسابان":"📐","عربی":"📜","زمین":"🌍","هندسه":"📏","آمار":"📊","زبان":"🗣️","فیزیک":"⚛️","فارسی":"📚","تاریخ":"🏛️"};
+var bg=["bg1","bg2","bg3","bg4","bg5"];
+var days=[],m="آذر",d=26,w=4;
+for(var i=0;i<36;i++){
+  var date=d+" "+m,wd=week[w],subs=[];
+  if(d===26&&m==="آذر")subs=[{n:"دینی",dt:"درس ۱،۲،۳",ok:false},{n:"شیمی",dt:"فصل ۱",ok:false},{n:"حسابان",dt:"فصل ۱",ok:false}];
+  else if(d===12&&m==="دی")subs=[{n:"حسابان",dt:"مرور",ok:false},{n:"زبان",dt:"درس ۴",ok:false},{n:"عربی",dt:"درس ۳",ok:false},{n:"هندسه",dt:"فصل ۲",ok:false},{n:"آمار",dt:"فصل ۱",ok:false}];
+  else{var c=2+(i%3);for(var j=0;j<c;j++){var s=base[(i+j)%base.length];subs.push({n:s,dt:"درس "+(1+(j%4)),ok:false});}}
+  if(examsMap[date])subs.push({n:"امتحان "+examsMap[date],dt:"روز امتحان 🎯",ok:false,exam:true});
+  var hasSchool=!(d===26&&m==="آذر")&&wd!=="جمعه";
+  days.push({id:i,date:date,wd:wd,subs:subs,school:hasSchool?[{label:"آموزشگاه (آ)",h:2,ok:false}]:[],habit:{wake:"",sleep:"",study:"",mood:"🙂"}});
+  d++;if(m==="آذر"&&d>30){m="دی";d=1;}w=(w+1)%7;
+}
+try{var saved=JSON.parse(localStorage.getItem('myPlanV4'));if(saved&&Array.isArray(saved)&&saved.length===days.length)days=saved;}catch(e){}
+function save(){try{localStorage.setItem('myPlanV4',JSON.stringify(days));}catch(e){}}
+function init(){renderDays();renderExams();updateRings();renderBars();}
+function progress(day){
+  var total=day.subs.length+(day.school?day.school.length:0),done=0;
+  for(var i=0;i<day.subs.length;i++)if(day.subs[i].ok)done++;
+  if(day.school)for(var j=0;j<day.school.length;j++)if(day.school[j].ok)done++;
+  var itemP=total?(done/total)*100:0,sh=parseFloat(day.habit.study)||0,exp=Math.max(1,total*1.2),studyP=Math.min(100,(sh/exp)*100);
+  return Math.round(itemP*0.7+studyP*0.3);
+}
+function renderDays(){
+  var c=document.getElementById('days');c.innerHTML='';
+  for(var i=0;i<days.length;i++){
+    (function(i){
+      var day=days[i],card=document.createElement('div');card.className='day';card.id='day'+i;
+      var done=0;for(var k=0;k<day.subs.length;k++)if(day.subs[k].ok)done++;
+      var tot=day.subs.length;
+      var head=document.createElement('div');head.className='day-head';
+      head.innerHTML='<div><div class="day-title">📅 '+day.date+'</div><div class="day-week">'+day.wd+'</div></div><div style="display:flex;gap:8px;align-items:center"><span class="badge">'+done+'/'+tot+'</span><span class="arrow">▼</span></div>';
+      head.onclick=function(){card.classList.toggle('open');};
+      var body=document.createElement('div');body.className='day-body';
+      var sg=document.createElement('div');sg.className='subs';sg.id='subs'+i;
+      for(var si=0;si<day.subs.length;si++)sg.appendChild(makeSub(day,day.subs[si],si,i));
+      body.appendChild(sg);
+      var sf=document.createElement('div');sf.className='school';
+      if(day.school&&day.school.length){
+        sf.innerHTML='<h4>🏫 پوشه آموزشگاه (آ)</h4>';
+        for(var ssi=0;ssi<day.school.length;ssi++){
+          var sess=day.school[ssi],r=document.createElement('div');r.className='school-row';
+          r.innerHTML='<label><input type="checkbox" '+(sess.ok?'checked':'')+' onchange="togSchool('+i+','+ssi+',this.checked)"> '+sess.label+'</label><span>⏱ <input type="number" min="0" max="12" step="0.5" value="'+sess.h+'" onchange="upSchool('+i+','+ssi+',this.value)"> ساعت</span>';
+          sf.appendChild(r);
+        }
+      }else sf.innerHTML='<h4>🏫 پوشه آموزشگاه (آ)</h4><div style="font-size:.76rem;color:#999">امروز آموزشگاه نداری 🌿</div>';
+      body.appendChild(sf);
+      var ed=document.createElement('div');ed.className='edit';
+      ed.innerHTML='<input id="ns'+i+'" placeholder="نام درس..."><input id="nd'+i+'" placeholder="توضیح..."><button onclick="addSub('+i+')">➕ افزودن</button><button onclick="delSub('+i+')">➖ حذف آخرین</button>';
+      body.appendChild(ed);
+      var hb=document.createElement('div');hb.className='habit';
+      hb.innerHTML='<h4>⏰ ردیاب عادت روزانه</h4><div class="habit-grid">'+
+        '<div><label>ساعت بیداری</label><input type="time" value="'+day.habit.wake+'" onchange="uHabit('+i+',\'wake\',this.value)"></div>'+
+        '<div><label>ساعت خواب</label><input type="time" value="'+day.habit.sleep+'" onchange="uHabit('+i+',\'sleep\',this.value)"></div>'+
+        '<div><label>ساعت مطالعه</label><input type="number" step="0.5" min="0" max="24" value="'+day.habit.study+'" onchange="uHabit('+i+',\'study\',this.value)"></div>'+
+        '<div><label>رضایت امروز</label><select onchange="uHabit('+i+',\'mood\',this.value)">'+
+        ["😞","😐","🙂","😄","🤩"].map(function(x){return '<option value="'+x+'" '+(day.habit.mood===x?'selected':'')+'>'+x+'</option>';}).join('')+
+        '</select></div></div>';
+      body.appendChild(hb);
+      card.appendChild(head);card.appendChild(body);c.appendChild(card);
+    })(i);
+  }
+}
+function makeSub(day,s,si,di){
+  var el=document.createElement('div');
+  var isExam=false,keys=Object.values(examsMap),clean=s.n.replace("امتحان ","");
+  for(var q=0;q<keys.length;q++)if(keys[q]===clean)isExam=true;
+  el.className='sub '+bg[(si+di)%bg.length]+(s.ok?' done':'');
+  var ic=icons[s.n]||(s.exam?'🎯':'📘');
+  el.innerHTML='<input type="checkbox" '+(s.ok?'checked':'')+' onchange="togSub('+di+','+si+',this.checked)"><div><div class="name">'+ic+' '+s.n+'</div><div class="detail">'+s.dt+'</div>'+(isExam?'<div style="font-size:.62rem;background:#fff;color:#7a5fa8;border-radius:8px;padding:1px 6px;display:inline-block;margin-top:4px;font-weight:600">امتحانی</div>':'')+'</div>';
+  return el;
+}
+window.togSub=function(di,si,ok){days[di].subs[si].ok=ok;save();refresh(di);updateAll();};
+window.togSchool=function(di,si,ok){days[di].school[si].ok=ok;save();refresh(di);updateAll();};
+window.upSchool=function(di,si,v){days[di].school[si].h=v;save();updateAll();};
+window.addSub=function(di){
+  var n=document.getElementById('ns'+di).value.trim();
+  var dt=document.getElementById('nd'+di).value.trim()||"درس اضافه";
+  if(!n)return;
+  days[di].subs.push({n:n,dt:dt,ok:false});
+  document.getElementById('ns'+di).value='';document.getElementById('nd'+di).value='';
+  save();refresh(di);updateAll();
+};
+window.delSub=function(di){if(days[di].subs.length>1){days[di].subs.pop();save();refresh(di);updateAll();}};
+window.uHabit=function(di,f,v){days[di].habit[f]=v;save();updateAll();};
+function refresh(di){
+  var card=document.getElementById('day'+di),sg=document.getElementById('subs'+di);
+  if(!sg)return;
+  sg.innerHTML='';
+  for(var si=0;si<days[di].subs.length;si++)sg.appendChild(makeSub(days[di],days[di].subs[si],si,di));
+  var done=0;for(var k=0;k<days[di].subs.length;k++)if(days[di].subs[k].ok)done++;
+  var badge=card.querySelector('.badge');if(badge)badge.textContent=done+'/'+days[di].subs.length;
+}
+function renderExams(){
+  var list=document.getElementById('exams');list.innerHTML='';
+  var entries=Object.entries(examsMap);
+  for(var i=0;i<entries.length;i++){
+    var date=entries[i][0],sub=entries[i][1],day=null;
+    for(var j=0;j<days.length;j++)if(days[j].date===date){day=days[j];break;}
+    var p=0;
+    if(day){
+      var rel=[];for(var k=0;k<day.subs.length;k++)if(day.subs[k].n.indexOf(sub)>=0)rel.push(day.subs[k]);
+      var tot=rel.length||1,done=0;for(var m2=0;m2<rel.length;m2++)if(rel[m2].ok)done++;
+      var sh=parseFloat(day.habit.study)||0,exp=Math.max(1,tot*1.5),sp=Math.min(100,(sh/exp)*100);
+      p=Math.round((done/tot*100)*0.7+sp*0.3);
+    }
+    var el=document.createElement('div');el.className='exam';
+    el.innerHTML='<div class="exam-top"><span>'+date+': '+sub+'</span><span>'+p+'%</span></div><div class="exam-bar"><div class="exam-fill" style="width:'+p+'%"></div></div>';
+    list.appendChild(el);
+  }
+}
+function updateRings(){
+  function setRing(id,p,color){var r=document.getElementById(id);if(r)r.style.background='conic-gradient('+color+' 0 '+p+'%, #f3f0f8 '+p+'% 100%)';}
+  var din=null,shi=null;
+  for(var i=0;i<days.length;i++){if(days[i].date==="7 دی")din=days[i];if(days[i].date==="9 دی")shi=days[i];}
+  var dp=0,sp=0;
+  if(din){var rel=[];for(var a=0;a<din.subs.length;a++)if(din.subs[a].n.indexOf("دینی")>=0)rel.push(din.subs[a]);if(rel.length){var dk=0;for(var b=0;b<rel.length;b++)if(rel[b].ok)dk++;dp=Math.round(dk/rel.length*100);}}
+  if(shi){var rel2=[];for(var a2=0;a2<shi.subs.length;a2++)if(shi.subs[a2].n.indexOf("شیمی")>=0)rel2.push(shi.subs[a2]);if(rel2.length){var dk2=0;for(var b2=0;b2<rel2.length;b2++)if(rel2[b2].ok)dk2++;sp=Math.round(dk2/rel2.length*100);}}
+  var tp=progress(days[0]),totalSub=0,totalDone=0;
+  for(var i2=0;i2<days.length;i2++){totalSub+=days[i2].subs.length;for(var j2=0;j2<days[i2].subs.length;j2++)if(days[i2].subs[j2].ok)totalDone++;}
+  var allP=totalSub?Math.round(totalDone/totalSub*100):0;
+  document.getElementById('r1t').textContent=dp+'%';
+  document.getElementById('r2t').textContent=sp+'%';
+  document.getElementById('r3t').textContent=tp+'%';
+  document.getElementById('r4t').textContent=allP+'%';
+  setRing('r1',dp,'#ec9bb6');setRing('r2',sp,'#7fc9ae');setRing('r3',tp,'#b49be0');setRing('r4',allP,'#93b8e8');
+}
+function renderBars(){
+  var wrap=document.getElementById('bars');wrap.innerHTML='';
+  for(var i=0;i<days.length;i++){
+    var p=progress(days[i]),b=document.createElement('div');b.className='bar-wrap';
+    b.innerHTML='<div class="bar-val">'+(p>0?p+'%':'')+'</div><div class="bar" style="height:'+Math.max(3,p)+'%"></div><div class="bar-lbl">'+days[i].date.replace(" ","/")+'</div>';
+    wrap.appendChild(b);
+  }
+}
+function updateAll(){renderExams();updateRings();renderBars();}
+</script>
+</body>
+  </html>
